@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Surprise Birthday — Open Me!</title>
+<style>
+  :root{
+    --accent:#d63384;
+    --card:#ffffff;
+    --muted:#555;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a9e 0%, #fcd5d8 25%, #fef3c7 50%, #c8f7ff 75%, #f3d9ff 100%);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .card{
+    width:100%;
+    max-width:980px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+    border-radius:18px;
+    padding:28px;
+    box-shadow: 0 14px 40px rgba(18,28,50,0.12);
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* Decorative confetti */
+  .confetti {
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.08) 0 3px, transparent 3px),
+                      radial-gradient(circle at 80% 10%, rgba(255,255,255,0.06) 0 2px, transparent 2px);
+    mix-blend-mode: overlay;
+    opacity:.9;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:8px;
+  }
+  h1{
+    margin:0;
+    color:var(--accent);
+    font-size:28px;
+  }
+  p.lead{ margin:6px 0 0 0; color:var(--muted); }
+
+  .stage{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:22px;
+    align-items:start;
+    margin-top:20px;
+  }
+  .left{
+    padding-right:6px;
+  }
+
+  .surpriseBtn{
+    display:inline-block;
+    margin-top:16px;
+    background:linear-gradient(180deg,#ff6fa3,#d63384);
+    color:white;
+    border:none;
+    padding:16px 28px;
+    font-size:18px;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 8px 18px rgba(214,51,132,0.18);
+  }
+  .surpriseBtn:hover{ transform:translateY(-3px); }
+
+  .messageBox{
+    background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,250,255,0.95));
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    display:none;
+    margin-top:14px;
+  }
+  .messageBox p{ font-size:17px; line-height:1.65; margin:12px 0; color:#2b2b2b; }
+
+  .videoPanel{
+    background:#fff;
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+  }
+
+  video{ width:100%; border-radius:10px; display:block; }
+  .videoPanel .revealVideo{ background:#ffafcc; border:none; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:600; }
+
+  /* Decorations: balloons + cakes + pets */
+  .decor{
+    position:absolute;
+    pointer-events:none;
+  }
+  /* simple float effect */
+  .float{ animation:floaty 5s ease-in-out infinite; }
+  @keyframes floaty { 0%{transform:translateY(0)} 50%{transform:translateY(-12px)} 100%{transform:translateY(0)} }
+
+  .balloon { width:96px; position:absolute; opacity:0.95; }
+  .cakeIcon { width:120px; position:absolute; opacity:0.95; }
+  .petsRow { display:flex; gap:12px; margin-top:12px; }
+
+  .petCard{
+    background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.98));
+    padding:10px;
+    border-radius:12px;
+    width:110px;
+    text-align:center;
+    box-shadow:0 6px 14px rgba(0,0,0,0.06);
+  }
+
+  .smallNote{ color:var(--muted); font-size:13px; margin-top:8px; }
+
+  /* responsive */
+  @media (max-width:920px){
+    .stage{ grid-template-columns: 1fr; }
+    .videoPanel{ order:-1; }
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="region" aria-labelledby="title">
+    <div class="confetti" aria-hidden></div>
+
+    <!-- Decorative SVG balloons (positioned) -->
+    <img class="balloon float" src="data:image/svg+xml;utf8,
+      <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 96' width='96' height='96'>
+        <ellipse cx='32' cy='42' rx='28' ry='32' fill='%23ffd1e6'/>
+        <path d='M32 74c6 6 10 8 10 12H22c0-4 4-6 10-12z' fill='%23ffb3d1'/>
+        <line x1='32' y1='78' x2='32' y2='96' stroke='%23ff9ab8' stroke-width='2' stroke-linecap='round'/>
+      </svg>" style="left:12px; top:-24px;" alt="">
+    <img class="balloon float" src="data:image/svg+xml;utf8,
+      <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 96' width='84' height='84'>
+        <ellipse cx='32' cy='42' rx='26' ry='30' fill='%23cfe9ff'/>
+        <path d='M32 72c6 6 10 8 10 12H22c0-4 4-6 10-12z' fill='%23a6d8ff'/>
+        <line x1='32' y1='76' x2='32' y2='96' stroke='%2393cfff' stroke-width='2' stroke-linecap='round'/>
+      </svg>" style="right:18px; top:4px;" alt="">
+    <!-- Cake icons -->
+    <img class="cakeIcon float" src="data:image/svg+xml;utf8,
+      <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 96' width='120' height='90'>
+        <rect x='14' y='36' rx='8' ry='8' width='100' height='46' fill='%23fff4e6'/>
+        <rect x='24' y='16' rx='8' ry='8' width='80' height='30' fill='%23ffd7a6'/>
+        <path d='M40 12c4-6 16-8 24 0 8-8 20-6 24 0' fill='%23ff9aa2'/>
+        <rect x='58' y='2' width='12' height='14' rx='6' fill='%23ffb3c1'/>
+      </svg>" style="left:8px; bottom:10px;" alt="">
+
+    <header>
+      <div>
+        <h1 id="title">Surprise for You — Open the Gift 🎁</h1>
+        <p class="lead">Click the button below. Enjoy the message. Then click the surprise video button!</p>
+      </div>
+    </header>
+
+    <div class="stage" role="main">
+      <div class="left">
+        <button class="surpriseBtn" id="openBtn" aria-label="Open surprise">Click Me — Open Surprise 🎉</button>
+
+        <div class="messageBox" id="msgBox" aria-live="polite">
+          <h2 style="color:var(--accent); margin-top:0;">Happy Birthday, my dear! 🎂</h2>
+
+          <p>You have been with me through all my ups and downs, always supporting me no matter what. I know I haven’t supported you the way you support me, but still, you are the best person I have ever found in my life. I never want to lose you at any time — I need you in my entire life, with the same bond.</p>
+
+          <p>I really miss you, and I feel so proud of you. Your hope and positive thoughts about me make me feel emotional and grateful. Please don’t get angry with me if I ever make a mistake — I always feel very bad afterward.</p>
+
+          <p><strong>I love you so much, dear. ❤️</strong></p>
+
+          <p style="font-style:italic; color:#444;">“You are that rare friend whose presence feels like sunshine — bringing warmth, joy, and love into every moment of my life.”</p>
+
+          <div class="petsRow" aria-hidden="true" style="margin-top:10px;">
+            <div class="petCard" title="Dog">
+              <!-- simple dog illustration -->
+              <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                <ellipse cx="32" cy="44" rx="18" ry="8" fill="#fff6f2"/>
+                <path d="M10 26c0-8 8-12 16-12s20 4 24 12v6c0 6-8 12-20 12S10 40 10 32v-6z" fill="#ffd9c8"/>
+                <circle cx="22" cy="26" r="3" fill="#422b16"/>
+                <circle cx="42" cy="26" r="3" fill="#422b16"/>
+              </svg>
+              <div style="font-weight:600; margin-top:6px;">Buddy</div>
+            </div>
+
+            <div class="petCard" title="Cat">
+              <!-- simple cat illustration -->
+              <svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                <circle cx="32" cy="32" r="16" fill="#fff8f9"/>
+                <path d="M20 30c0-5 5-9 12-9s12 4 12 9c0 5-5 9-12 9S20 35 20 30z" fill="#ffeef3"/>
+                <circle cx="26" cy="30" r="2" fill="#2f1b12"/>
+                <circle cx="38" cy="30" r="2" fill="#2f1b12"/>
+              </svg>
+              <div style="font-weight:600; margin-top:6px;">Milo</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <button class="surpriseBtn" id="showVideoBtn" aria-label="Show surprise video" style="background:linear-gradient(180deg,#ffd36b,#ff9a3f);">Click for Surprise Video 🎥</button>
+          </div>
+
+          <div class="smallNote">Tip: After clicking, the video player will appear. If you want to use your own video file, put <code>birthday_video.mp4</code> in the same folder as this HTML file.</div>
+        </div>
+      </div>
+
+      <aside class="videoPanel" aria-label="Surprise video area">
+        <div style="width:100%; max-width:350px;">
+          <!-- poster image (inline SVG) -->
+          <svg viewBox="0 0 600 360" width="100%" style="border-radius:8px; display:block; margin:0 auto;">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd7e6"/>
+                <stop offset="1" stop-color="#cfe9ff"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="360" rx="12" fill="url(#g1)"/>
+            <text x="50%" y="48%" text-anchor="middle" font-size="30" fill="#a13b6a" font-weight="700">Your Surprise Video</text>
+            <text x="50%" y="62%" text-anchor="middle" font-size="14" fill="#5a5a5a">Click the button below to reveal it</text>
+          </svg>
+        </div>
+
+        <!-- video placeholder & hidden actual video element -->
+        <div id="videoContainer" style="width:100%; display:none;">
+          <video id="surpriseVideo" controls playsinline preload="metadata" style="width:100%; border-radius:8px;">
+            <source src="birthday_video.mp4" type="video/mp4">
+            Your browser does not support the video tag. Add a file named <strong>birthday_video.mp4</strong> to the same folder.
+          </video>
+        </div>
+
+        <div id="videoNote" style="color:var(--muted); font-size:13px;">Video hidden until you click the surprise button.</div>
+      </aside>
+    </div>
+
+    <!-- subtle footer -->
+    <div style="text-align:center; margin-top:20px; color:var(--muted); font-size:13px;">Made with ♥ — Surprise crafted just for your friend.</div>
+  </div>
+
+<script>
+  document.getElementById('openBtn').addEventListener('click', function(){
+    // reveal message
+    const msg = document.getElementById('msgBox');
+    if(msg.style.display === 'block'){
+      // already open - small attention effect
+      msg.style.transform = 'scale(1.02)';
+      setTimeout(()=> msg.style.transform = '', 220);
+    } else {
+      msg.style.display = 'block';
+      // scroll into view smoothly on small screens
+      msg.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+    // disable first button optionally
+    this.disabled = true;
+    this.style.opacity = '0.9';
+  });
+
+  document.getElementById('showVideoBtn').addEventListener('click', function(){
+    const container = document.getElementById('videoContainer');
+    const note = document.getElementById('videoNote');
+    if(container.style.display === 'block') {
+      // already shown
+      const v = document.getElementById('surpriseVideo');
+      if(v) v.play().catch(()=>{/* autoplay-blocked */});
+      return;
+    }
+    container.style.display = 'block';
+    note.textContent = 'Enjoy the surprise video! If it does not play, check that a file named "birthday_video.mp4" is in the same folder.';
+    // attempt to autoplay (may be blocked by browser) — we try to play muted then unmute
+    const v = document.getElementById('surpriseVideo');
+    if(v){
+      v.muted = true;
+      v.play().then(()=>{ v.muted = false; }).catch(()=>{/* autoplay blocked, user must press play */});
+      v.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+</script>
+</body>
+</html>
